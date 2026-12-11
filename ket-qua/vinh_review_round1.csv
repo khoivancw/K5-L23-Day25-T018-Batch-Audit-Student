@@ -1,0 +1,6 @@
+﻿lot,frame,box_id,class,pp_id,cvat_frame,points_in,base_gap_m,candidate_codes,url,reviewer,opened,human_code,level,note
+lo5,s02f33,p9,Car,810,2,0,0.55328883934021,E2;E6,http://localhost:8080/tasks/46/jobs/46?frame=2,P5,Y,E6,,P5 xác nhận box ma: không bao vùng điểm point cloud; nhìn từ trên xuống box nằm giữa đường.
+lo5,s01f18,p9,Car,338,0,0,0.3059308532714844,E2;E6,http://localhost:8080/tasks/46/jobs/46?frame=0,P5,Y,E6,,P5 xác nhận box ma: không bao vùng điểm point cloud; nhìn từ trên xuống box nằm trong hàng cây.
+lo6,s02f34,p7,Car,253,2,40,0.5178470535278321,E2,http://localhost:8080/tasks/47/jobs/47?frame=2,P5,Y,E6,,P5 xác nhận box ma: các điểm point cloud được box bao là hàng cây.
+lo6,s01f43,p23,Cyclist,99,0,354,0.5492419141769409,E2,http://localhost:8080/tasks/47/jobs/47?frame=0,P5,Y,E2,,P5 xác nhận box không chạm đất; bị nâng lên và bỏ sót phần bánh xe.
+lo6,s03f57,p16,Car,261,3,551,0.5268872228622437,E2,http://localhost:8080/tasks/47/jobs/47?frame=3,P5,Y,E2,,P5 xác nhận box không chạm đất; bị nâng lên và bỏ sót phần bánh xe.

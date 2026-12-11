@@ -35,4 +35,5 @@ coach_*
 !/ket-qua/lo[1-6]_fixed.json
 !/ket-qua/present.pdf
 !/ket-qua/verdict_revised.json
+!/ket-qua/vinh_review_round1.csv
 *.enc
