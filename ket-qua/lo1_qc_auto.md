@@ -20,6 +20,6 @@ Nhóm T018 · lo1 · Job CVAT #48 · 11 box trong mẫu QC hiện hành.
 
 Cờ E2 dùng độ lệch đáy so với mặt đất cục bộ vượt 0,30 m. Cờ E3 dùng quy tắc kích thước của nhóm. Cờ E6 dùng ngưỡng dưới 5 điểm. Cờ E7 dùng độ lệch ngang trên 0,30 m so với trung vị điểm trong box, chỉ tính khi có ít nhất 15 điểm. Với Car, LiDAR chỉ thấy một mặt xe có thể làm lệch trung vị điểm. Dấu — ở cột phép đo nghĩa là thiếu dữ kiện cho phép đo đó.
 
-Báo cáo sau sửa đã hết cờ L-XY của lô. Cờ L-Z ở Cyclist còn lại với trung vị lệch đáy 0,452 m. Đề xuất Hold để kiểm độ cao trong góc Side. Hướng, lớp đúng trong cảnh và che khuất cần người xem đối chiếu.
+Báo cáo sau sửa đã hết cờ L-XY của lô. Cờ L-Z ở Cyclist còn lại với trung vị lệch đáy 0,452 m. Bảng QC phía dưới ghi các lỗi xác nhận khi đối chiếu trong CVAT.
 
-Các cờ trong bảng là kết quả sàng lọc tự động. Lượt xem hình chiếu CVAT cho P2 đã được ghi vào [qc.csv](qc.csv). Có 3 box OK, 5 box E2 và 3 box thiếu góc nhìn đủ rõ để chấm. Lô đã có 8 kết luận QC hợp lệ. Công cụ tổng hợp gợi ý Rework vì 5/8 box có E2. Các box đã chấm có độ lệch theo cả hai hướng, nên cần đối chiếu thêm trước khi nhóm khóa quyết định.
+Các cờ trong bảng là kết quả sàng lọc tự động. Kết quả đối chiếu cả 11 box trong CVAT nằm ở [qc.csv](qc.csv). Có 3 box OK, 6 box E2 và 2 box E8. Trong 6 box E2 có 5 mức chính và 1 mức nhẹ. Công cụ tổng hợp gợi ý Rework vì 5/11 box có E2 mức chính.
