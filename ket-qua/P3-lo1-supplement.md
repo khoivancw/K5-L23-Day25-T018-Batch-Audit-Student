@@ -30,8 +30,6 @@ Trong 14 box cũ chỉnh, có 2 đổi class và 13 thay đổi yaw (11 thay đ�
 
 ## QC và bản nộp
 
-`qc.csv` giữ nguyên lịch sử đã nộp. 11 dòng lo1 gắn hash bản 190 box không áp dụng cho bản75 box: công cụ tổng hợp tự loại cả11. Các dòng của 5 lô khác vẫn có49 lượt hợp lệ trên phiên bản tương ứng. Không thay reviewer P2 thành P3 và không tự điền OK cho mẫu mới.
+Đã thay11 mẫu lo1 bản190 box bằng11 mẫu mới của bản75 box; giữ nguyên49 dòng5 lô khác. Mẫu rút từ population lo1 trong50m bằng `random.Random("T018").sample(pool_lo1,11)` và sắp theo frame/vị trí JSON. P3 trực tiếp kiểm từng mẫu trên job79 và trả lời OK cho cả11; không suy kết quả từ phản hồi gộp hoặc chỉ số tự động. QC hiện60/60 hợp lệ, mỗi lô tối thiểu8.
 
-Kiểm nhãn của P3 trong quá trình sửa là bằng chứng thao tác, không thay thế mẫu QC T6 độc lập sau sửa. Trước khi dùng bản bổ sung để quyết định hoặc nộp lại, cần rút và kiểm mẫu lo1 mới tối thiểu8 box đúng hash, rồi cập nhật kết luận theo quy trình của nhóm/Coach. Lo1 còn75 box, không thuộc trường hợp cả lô thiếu8 box đủ QC chỉ vì một frame có6 box.
-
-`decision.md`, `diagnosis.json`, PDF, báo cáo QC cũ vẫn là hồ sơ phiên bản đã nộp; không coi chúng đã được cập nhật cho bản75 box. Bản sửa đã tích hợp vào main theo yêu cầu người dùng; không sửa lịch sử/tag. Cần QC lại và đồng bộ các kết luận liên quan trước khi coi hồ sơ bản75 box hoàn tất.
+Hash lo1: `96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb`. Kết luận Release cho lo1 dựa11/11 OK và hết cờ cả lô, không khẳng định mọi nhãn đều đúng. Đã cập nhật diagnosis, decision, báo cáo nhóm và PDF5 slide cho bản hiện tại. Các tag lock/submit cũ giữ nguyên làm lịch sử. Lượt QC mới không tính ngân sách40; chưa tái dựng số lượt mở trong đợt sửa toàn job.

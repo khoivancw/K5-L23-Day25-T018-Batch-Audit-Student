@@ -1,3 +1,5 @@
+> Ghi chú bàn giao lịch sử lo2. Hiện nhóm đã có T1; P3 sửa bổ sung lo1 và kiểm QC lại11/11 OK. Xem P3-lo1-supplement.md, decision.md và báo cáo nhóm cho trạng thái hiện tại.
+
 # Bàn giao P3 — lo2
 
 - T018 / BuildPhaseA; tài khoản `manhdung28`; task64/job77: http://localhost:8080/tasks/64/jobs/77.
@@ -10,4 +12,4 @@
 - Python riêng SDK2.83, NumPy2.2.6; pip check đạt. CVAT2.82 chưa đạt ngưỡng2.83 của đề; nạp/đọc/xuất đã chạy thực tế, không hạ ngưỡng kiểm trong code.
 - Không đưa ảnh, LiDAR, gói dữ liệu hay mật khẩu lên Git.
 
-Chi tiết: `report/team/2A202603197_NguyenManhDung.md`.
+Chi tiết: `report/team/202603197_NguyenManhDung.md`.

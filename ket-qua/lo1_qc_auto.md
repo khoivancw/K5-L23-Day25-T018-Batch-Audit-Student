@@ -1,3 +1,5 @@
+> LỊCH SỬ: bảng dưới áp dụng bản190 box của P2 tại tag cũ. Lo1 hiện75 box; QC mới11/11 OK của P3 nằm trong qc.csv và P3-lo1-supplement.md. Không dùng các chỉ số dưới cho phiên bản hiện tại.
+
 # QC tự động lô 1
 
 Nhóm T018 · lo1 · Job CVAT #48 · 11 box trong mẫu QC hiện hành.

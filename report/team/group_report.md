@@ -15,11 +15,11 @@ Trên frame Day 24 `s04f22` (`27` box pre-label PointPillars vs `36` box bản k
 
 ## 2. Bảng tổng hợp 6 batch (chẩn đoán ban đầu, phép sửa, QC và quyết định)
 
-Seed rút mẫu QC: `random.seed("T018")` · Tổng mẫu hợp lệ: **`60/60` box** (`lo1=11, lo2=11, lo3=11, lo4=10, lo5=8, lo6=9`), ngân sách soi T4: **`33/40` lượt `opened=Y`** (`budget_left = 7`, đã ghi thay đổi điều chuyển phân bổ `lo2` trong mục 5 của [audit_plan.md](../../ket-qua/audit_plan.md)).
+Seed rút mẫu QC: `random.seed("T018")` · Tổng mẫu hợp lệ: **`60/60` box** (`lo1=11, lo2=11, lo3=11, lo4=10, lo5=8, lo6=9`), sổ T4 trước đợt sửa bổ sung ghi **33 lượt**. Đợt P3 sửa toàn job lo1 chưa có nhật ký mở đầy đủ nên không kết luận tổng thực tế vẫn33/40. Mẫu lo1 được rút lại bằng `random.Random("T018").sample(pool_lo1,11)` sau sửa;49 mẫu các lô khác giữ nguyên.
 
 | Batch | Chẩn đoán gốc (`batch_report.json`) | Phép sửa giữ lại (`fix_log.csv`) | Sau sửa (`batch_report_sau_sua.json`) | Kết quả QC (`qc.csv`) | Quyết định (`diagnosis.json`) | Tệp cuối |
 |---|---|---|---|---|---|---|
-| **lo1** | `L-XY` (toàn lô: `xy_norm_cyclist = 0,321 m`) | `--dx -0.4 --dy 0.4` (186 box) + dọn 30 box nhiễu | `L-NONE` (`xy_norm_cyclist = 0,042 m`) | `11` box: `3 OK`, `5 E2 chinh` (âm/dương lẫn lộn), `1 E2 nhe`, `2 E8 nhe` | **Release** | `lo1_fixed.json` |
+| **lo1** | `L-XY` ban đầu | P2 dịch XY; P3 sửa tiếp 190→75 box: xóa126, thêm11, chỉnh14 | `L-NONE` | **11/11 OK**, mẫu mới đúng hash, P3 kiểm trực tiếp | **Release** | `lo1_fixed.json` (75 box) |
 | **lo2** | `L-NONE` (nguồn khác, không `pp_score`) | Sửa tay CVAT (xóa `14` box ma, thêm `1` Car, đổi `4` Truck→Car, chỉnh yaw `7` box) | `L-NONE` | `11` box: `9 OK`, `2 E6 chinh` (`18,2%`) | **Release** | `lo2_fixed.json` |
 | **lo3** | `L-YAW` (`Cyclist`: `7/17 = 41,2%` ngược hướng Car `<8m`) | `--class Cyclist --dyaw 3.14159` (`38` box) | `L-NONE` (`opp_rate = 0,176`) | `11` box: `4 OK` (`2/2` Cyclist `OK`), `6 E6 chinh`, `1 E1 chinh` | **Release** | `lo3_fixed.json` |
 | **lo4** | `L-SIZE` (`Car`: `0/135 = 0%` trong Bảng 4.3, co ~`0,85×`) | `--class Car --scale-l/w/h 1.1765 --keep-base` (`135` box) | `L-NONE` (`64,4%` trong Bảng 4.3, `E3: 48→1`) | `10` box: `1 OK`, `0 E3`, `1 E2 chinh`, `8 E6 chinh` | **Release** | `lo4_fixed.json` |
@@ -28,8 +28,8 @@ Seed rút mẫu QC: `random.seed("T018")` · Tổng mẫu hợp lệ: **`60/60` 
 
 ## 3. Dẫn chứng chính trong `ket-qua/`
 
-- **Kế hoạch & ngân sách:** [audit_plan.md](../../ket-qua/audit_plan.md) (đã khóa trước mốc kế hoạch và ghi nhận thay đổi điều chuyển ngân sách), [audit_log.csv](../../ket-qua/audit_log.csv) (`33/40` lượt `opened=Y`).
-- **Script & báo cáo cả lô:** [src/batch_checks.py](../../src/batch_checks.py) (`17/17` unit test đạt), [batch_report.json](../../ket-qua/batch_report.json), [flags.csv](../../ket-qua/flags.csv) (`516 → 378` cờ), [script_note.md](../../ket-qua/script_note.md), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json).
+- **Kế hoạch & ngân sách:** [audit_plan.md](../../ket-qua/audit_plan.md) (đã khóa trước mốc kế hoạch và ghi nhận thay đổi điều chuyển ngân sách), [audit_log.csv](../../ket-qua/audit_log.csv) (33 lượt lịch sử đã ghi; chưa kiểm kê đủ lượt đợt sửa bổ sung lo1).
+- **Script & báo cáo cả lô:** [src/batch_checks.py](../../src/batch_checks.py) (`17/17` unit test đạt), [batch_report.json](../../ket-qua/batch_report.json), [flags.csv](../../ket-qua/flags.csv) (`516` cờ ban đầu; bản hiện tại có `299` cờ box, không cờ cả lô), [script_note.md](../../ket-qua/script_note.md), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json).
 - **Nhật ký sửa & bản cuối:** [fix_log.csv](../../ket-qua/fix_log.csv), `lo1_fixed.json`, `lo2_fixed.json`, `lo3_fixed.json`, `lo4_fixed.json`, `lo6_fixed.json`.
 - **Lỗi model & phiếu lỗi:** [model_defect_report.md](../../ket-qua/model_defect_report.md) và 4 phiếu lỗi [TK-1.md](../../ket-qua/tickets/TK-1.md) (`lo6 L-Z`), [TK-2.md](../../ket-qua/tickets/TK-2.md) (`lo4 L-SIZE`), [TK-3.md](../../ket-qua/tickets/TK-3.md) (`lo3 L-YAW`), [TK-4.md](../../ket-qua/tickets/TK-4.md) (`E6` box ma nền cây/rào xuyên suốt các lô PointPillars).
 - **QC, Quyết định & Trình bày:** [qc.csv](../../ket-qua/qc.csv), [decision.md](../../ket-qua/decision.md), [diagnosis.json](../../ket-qua/diagnosis.json), [present.pdf](../../ket-qua/present.pdf).
@@ -41,3 +41,8 @@ Seed rút mẫu QC: `random.seed("T018")` · Tổng mẫu hợp lệ: **`60/60` 
   1. Ở giai đoạn đầu, `P3` mở quá phân bổ kế hoạch cho riêng `lo2` (`23` so với dự kiến `8` lượt) do sửa tay từng lỗi lẻ trước khi rà hết các lô lỗi hệ thống; nhóm phải điều chuyển ngân sách dự phòng từ các lô khác để giữ tổng `33/40`.
   2. Luật `rule_points (< 5 điểm)` không bắt được nhóm box ma (`E6`) trùm lên tán cây/rào chắn chứa `200–1.200` điểm LiDAR; phải đối chiếu ảnh camera trong QC mới phát hiện mức độ nghiêm trọng của lỗi nền cây này.
   3. Luật `batch_rule_base` ban đầu bị nhạy với `Cyclist` đậu trên vỉa hè cao (`lo1_fixed` có `gdiff = +0,452 m` dù `top - p95 = +0,255 m`); nhóm đã phải bổ sung kiểm tra khoảng trống đỉnh `top - p95 > 0,40 m` mới tránh được cảnh báo nhầm.
+
+
+## 5. Kết quả mới nhất sau P3 sửa lo1
+
+Lo1 hiện75 box, đủ6 frame; xóa126, thêm11 và chỉnh14 box từ bản190 box của P2. Người làm xác nhận lý do xóa/thêm; thống kê lấy từ ID ổn định trong API. 11 mẫu lo1 mới được P3 kiểm từng box và trả lời OK; tổng QC60/60 hợp lệ đúng phiên bản, phân bố11/11/11/10/8/9. Cỡ mẫu Cyclist8 và Pedestrian5 trong lo1 thấp hơn ngưỡng12 của một số luật, nên không dùng việc hết cờ cả lô thay cho QC. Các snapshot và QC cũ ở submit-d25 là lịch sử. Main hiện dùng dữ liệu và kết quả QC mới; xem [báo cáo bổ sung P3](../../ket-qua/P3-lo1-supplement.md).

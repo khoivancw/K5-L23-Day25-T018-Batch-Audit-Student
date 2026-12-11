@@ -61,7 +61,7 @@ Lo3 gốc: 7/17 Cyclist ngược >135° so Car gần nhất, 3/17 cùng chiều 
 
 ## T1
 
-Chưa có frame và CSV Day24 v1 được chỉ định. Đã tìm thấy pre-label và snapshot cũ, chưa tự chọn tham chiếu hoặc tạo kết quả 10 box. P1 cần chốt đầu vào để P3 đo, cung cấp số liệu cho `prelabel_report.md`.
+Nhóm đã bổ sung T1 trên frame Day24 s04f22: so pre-label với bản v1 có23 giữ,4 sửa,0 xóa,9 thêm; công11 so36 công vẽ mới, tiết kiệm69,4%. Nguồn là báo cáo nhóm `prelabel_report.md`; P3 không tự nhận đã trực tiếp thực hiện10 box T1.
 
 ## Exit ticket
 
@@ -78,3 +78,8 @@ Push phần P3 để tích hợp; không đặt tag lock/submit hoặc tuyên b�
 P3 đã sửa trực tiếp toàn job79/task66 của lo1 và xác nhận các box xóa là vật không thuộc class cần gán, các box thêm là vật thật bị thiếu. So bản190 box của P2 với bản lưu75 box: xóa126, thêm11, chỉnh14 box cũ (2 đổi class, 13 đổi yaw, gồm11 đổi >90 độ). Đã xuất nhãn, chuẩn hóa ID cho11 box mới được sao chép và cập nhật fix_log từ số liệu API.
 
 Bản sửa ban đầu nằm trên nhánh `p3/lo1-post-submit-corrections` vì nhóm đã tạo lock/submit tag trong lúc thực hiện; sau đó tích hợp vào main theo yêu cầu người dùng, giữ nguyên các tag lịch sử. Chi tiết trong `ket-qua/P3-lo1-supplement.md`. QC11 dòng lo1 cũ không khớp hash mới; chưa tự gán kết quả QC cho bản75 box. Các kết luận phiên bản trước trong báo cáo này là lịch sử, không phải phán quyết mới cho lo1.
+
+
+## Chốt QC lại lo1 trên bản75 box
+
+P3 đã trực tiếp kiểm và xác nhận từng mẫu: s01f29:p7; s01f59:p7,p11,p14; s03f21:p3,p4,p12,p14; s03f49:p4,p9; s04f15:p4. Kết quả11/11 OK, không lỗi chính/nặng, hash `96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb`. Mẫu mới thay11 dòng P2 cũ không khớp phiên bản;49 dòng lô khác giữ nguyên. TổngQC60/60 hợp lệ, lo1 Release. Các đoạn chưa đủ QC trước đó trong báo cáo là tiến độ lịch sử, được thay bởi kết quả kiểm từng mẫu này.

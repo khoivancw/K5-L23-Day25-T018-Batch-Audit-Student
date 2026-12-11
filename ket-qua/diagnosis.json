@@ -7,9 +7,16 @@
       "scope": "Car, Cyclist, Pedestrian",
       "fix": {
         "dx": -0.4,
-        "dy": 0.4
+        "dy": 0.4,
+        "manual_rework": {
+          "before": 190,
+          "after": 75,
+          "deleted": 126,
+          "added": 11,
+          "edited_existing": 14
+        }
       },
-      "evidence": "batch_rule_xy phát cờ L-XY: xy_norm_cyclist=0.321 m (offset +0.213, -0.240 m; n=65), cửa sổ mở rộng +0.184, -0.374 m; sau dịch dx=-0.40, dy=+0.40 trên 186 box (và dọn 30 box nhiễu), xy_norm_cyclist giảm còn 0.042 m, điểm LiDAR trong box Cyclist tăng 3536->6435, batch_report_sau_sua=L-NONE",
+      "evidence": "L-XY ban đầu đã dịch dx=-0.4, dy=+0.4 theo P2. P3 kiểm chéo và sửa bổ sung trên job79: 190->75 box, xóa126 box ma, thêm11 vật thật bị thiếu, chỉnh14 box cũ. Bản75 box có đủ6 frame, batch_report_sau_sua=L-NONE. Rút lại11 mẫu từ population lo1 trong50m bằng random.Random(\"T018\").sample(pool_lo1,11); P3 trực tiếp xác nhận11/11 OK qua từng câu trả lời, 0 lỗi chính/nặng. lot_sha256=96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb. QC11 mẫu bản190 box đã được thay; đây không phải bằng chứng mọi box đều đúng. Số lượt mở trong đợt sửa toàn job không được thu đầy đủ, không gộp vào số0 lịch sử của trường opened.",
       "verdict": "Release",
       "root_cause": "quy trình",
       "opened": 0,

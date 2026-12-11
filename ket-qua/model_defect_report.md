@@ -72,3 +72,8 @@ Nhận xét xu hướng:
 - **Class mẫu nhỏ `Bus` (`n=2`) và `Truck` (`n=8`) trong `lo2`:** Cỡ mẫu quá nhỏ để kiểm định thống kê cấp lô tin cậy, cần giữ lưu ý trong kiểm tra QC thủ công.
 - **Lỗi thiếu box (`E5`) và đánh dấu che khuất (`E8`) trên toàn bộ 36 frame:** Với ngân sách 40 lượt mở box, nhóm chỉ kiểm tra có chọn lọc các box đại diện và 60 box QC, chưa thể quét toàn bộ 36 frame để đếm đủ mọi vật bị model bỏ sót (`E5`) hoặc sai nhãn `occluded` (`E8`).
 - **Tác động của ngưỡng điểm tin cậy (`pp_score < 0,3`):** Các lô `lo1, lo3, lo5, lo6` có `20–25` box điểm thấp (`< 0,3`), nhóm chưa mở kiểm tra hết toàn bộ nhóm box điểm thấp này để tách chính xác tỉ lệ box ma (`E6`) so với xe bị che khuất thật.
+
+
+## Cập nhật lo1 sau kiểm chéo P3
+
+Bản190 box chỉ dịch XY vẫn còn nhiều false positive. P3 xóa126 box ma, thêm11 vật thật và chỉnh14 box cũ; bản cuối75 box. QC ngẫu nhiên mới11/11 OK, đúng hash. Các số liệu lo1 trước đợt sửa bổ sung trong báo cáo là lịch sử; không suy rằng mọi box đều đúng từ11 mẫu hoặc từ việc hết cờ cả lô.
