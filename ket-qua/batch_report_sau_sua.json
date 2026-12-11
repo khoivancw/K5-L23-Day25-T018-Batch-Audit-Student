@@ -1,0 +1,66 @@
+[
+  {
+    "lot": "lo1",
+    "flag": true,
+    "type": "L-XY",
+    "evidence": {
+      "xy_offset_cyclist": [
+        0.213,
+        -0.24
+      ],
+      "xy_norm_cyclist": 0.321,
+      "n_xy_cyclist": 65,
+      "expanded_xy_offset_cyc_ped": [
+        0.184,
+        -0.374
+      ],
+      "xy_offset_car": [
+        0.263,
+        0.007
+      ],
+      "xy_norm_car": 0.263,
+      "n_xy_car": 129
+    },
+    "rule": "batch_rule_xy"
+  },
+  {
+    "lot": "lo2",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo3",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo4",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo5",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo6",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "median_base_car": -1.23,
+      "n_car": 128,
+      "median_gdiff_car": 0.518,
+      "ref_car": -1.74,
+      "median_base_cyclist": -0.89,
+      "n_cyclist": 59,
+      "median_gdiff_cyclist": 0.555,
+      "ref_cyclist": -1.56
+    },
+    "rule": "batch_rule_base"
+  }
+]
