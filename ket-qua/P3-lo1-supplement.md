@@ -1,6 +1,6 @@
 # P3 sửa bổ sung lo1 sau kiểm chéo
 
-Đây là bản sửa bổ sung trên nhánh `p3/lo1-post-submit-corrections`, không phải bản đã nộp tại `submit-d25`. Giữ nguyên tag `lock-d25`, `submit-d25` và main đã nộp.
+Đây là bản sửa bổ sung ban đầu trên nhánh `p3/lo1-post-submit-corrections`, sau đó được đưa vào `main` theo yêu cầu người dùng. Bản này không phải snapshot tại `submit-d25`; giữ nguyên các tag `lock-d25`, `submit-d25` để tra cứu lịch sử.
 
 ## Nguồn và công việc thực tế
 
@@ -34,4 +34,4 @@ Trong 14 box cũ chỉnh, có 2 đổi class và 13 thay đổi yaw (11 thay đ�
 
 Kiểm nhãn của P3 trong quá trình sửa là bằng chứng thao tác, không thay thế mẫu QC T6 độc lập sau sửa. Trước khi dùng bản bổ sung để quyết định hoặc nộp lại, cần rút và kiểm mẫu lo1 mới tối thiểu8 box đúng hash, rồi cập nhật kết luận theo quy trình của nhóm/Coach. Lo1 còn75 box, không thuộc trường hợp cả lô thiếu8 box đủ QC chỉ vì một frame có6 box.
 
-`decision.md`, `diagnosis.json`, PDF, báo cáo QC cũ vẫn là hồ sơ phiên bản đã nộp; không coi chúng đã được cập nhật cho bản75 box. Nhánh bổ sung dùng để nhóm xem xét, không sửa lịch sử/tag và không tự tuyên bố nộp lại LMS.
+`decision.md`, `diagnosis.json`, PDF, báo cáo QC cũ vẫn là hồ sơ phiên bản đã nộp; không coi chúng đã được cập nhật cho bản75 box. Bản sửa đã tích hợp vào main theo yêu cầu người dùng; không sửa lịch sử/tag. Cần QC lại và đồng bộ các kết luận liên quan trước khi coi hồ sơ bản75 box hoàn tất.
