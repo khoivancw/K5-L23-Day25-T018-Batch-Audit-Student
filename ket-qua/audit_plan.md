@@ -50,4 +50,5 @@ Cách rút box: Với mỗi lô bị script cảnh báo, ưu tiên mở tối đ
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 12:35: điều chuyển phân bổ ngân sách từ dự phòng và các lô sạch/ít lượt (`lo1`, `lo3`, `lo4`, `lo5`, `lo6`) sang `lo2` vì `P3` mở kiểm tra trực tiếp 23 lượt trên `lo2` để xử lý 14 box ma (`E6`), 4 sai class (`E4`) và 7 lỗi hướng lẻ (`E1`). Tổng số lượt mở toàn nhóm (`opened=Y`) được giữ chặt ở mức `33/40` (`≤ 40`, còn dự phòng `7` lượt).
+- thay đổi 12:45: cập nhật điều kiện `batch_rule_base` bổ sung đối chiếu khoảng trống đỉnh `median(top - p95_pts) > 0,40 m` khi `median_gdiff > +0,35 m` để tránh báo nhầm `L-Z` cho các `Cyclist` đậu trên vỉa hè cao sau khi `P2` xóa box ma trên `lo1_fixed.json`.

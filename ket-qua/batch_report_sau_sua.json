@@ -1,18 +1,9 @@
 [
   {
     "lot": "lo1",
-    "flag": true,
-    "type": "L-Z",
-    "evidence": {
-      "median_base_car": -1.627,
-      "n_car": 129,
-      "median_gdiff_car": 0.089,
-      "median_base_cyclist": -1.253,
-      "n_cyclist": 51,
-      "median_gdiff_cyclist": 0.452,
-      "ref_cyclist": -1.56
-    },
-    "rule": "batch_rule_base"
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
   },
   {
     "lot": "lo2",
@@ -40,18 +31,8 @@
   },
   {
     "lot": "lo6",
-    "flag": true,
-    "type": "L-Z",
-    "evidence": {
-      "median_base_car": -1.23,
-      "n_car": 128,
-      "median_gdiff_car": 0.518,
-      "ref_car": -1.74,
-      "median_base_cyclist": -0.89,
-      "n_cyclist": 59,
-      "median_gdiff_cyclist": 0.555,
-      "ref_cyclist": -1.56
-    },
-    "rule": "batch_rule_base"
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
   }
 ]

@@ -7,15 +7,15 @@ Mỗi người có một mã vai `P1` … `P5`; dùng đúng mã này trong mọ
 
 ## Thành viên
 
-Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu cột này với tên tệp báo cáo cá nhân.
+Mỗi người một dòng. Giữ nguyên cột MSSV dạng số (phần số của mã `2A202603xxx`) vì `labkit` đối chiếu `[0-9]+` ở cột này với tên tệp báo cáo cá nhân.
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603290 | Lê Văn Khởi | P1 | Lead & tài liệu: toàn bộ file `.md` (`audit_plan`, `prelabel_report`, `model_defect_report`, `TK-*`, `decision`, `group_report`), `diagnosis.json`, slide, `labkit` & Git |
-| 2A202603219 | Hoàng Quốc Mạnh | P2 | Code & máy chung: `batch_checks.py`, `fix_lot.py`, `qc_sample.py`, soi/check chéo T4 (giữ `lo1` + đủ 6 lô) |
-| 2A202603197 | Nguyễn Mạnh Dũng | P3 | T1 (10 box Day 24), giữ sổ `audit_log.csv` & `fix_log.csv`, soi/check chéo T4 (giữ `lo2`) |
-| 2A202603268 | Vũ Hoàng Nam | P4 | Label/soi/check chéo T4 (giữ `lo3`, `lo4`) + 1/2 QC (30 box: `lo1–lo3`) |
-| 2A202603269 | Vũ Tiến Vinh | P5 | Label/soi/check chéo T4 (giữ `lo5`, `lo6`) + 1/2 QC (30 box: `lo4–lo6`) |
+| 202603290 | Lê Văn Khởi | P1 | Lead & tài liệu (`2A202603290`): toàn bộ file `.md`, `diagnosis.json`, slide, `labkit` & Git |
+| 202603219 | Hoàng Quốc Mạnh | P2 | Code & máy chung (`2A202603219`): `batch_checks.py`, `fix_lot.py`, `qc_sample.py`, soi/sửa `lo1` & QC `lo1` |
+| 202603197 | Nguyễn Mạnh Dũng | P3 | Sửa & audit `lo2` (`2A202603197`): `lo2_fixed.json`, `audit_log.csv` & `fix_log.csv` |
+| 202603268 | Vũ Hoàng Nam | P4 | Sửa & xác minh `lo3, lo4` (`2A202603268`): `lo3_fixed.json`, `lo4_fixed.json` + QC `lo2, lo3` (22 box) |
+| 202603269 | Vũ Tiến Vinh | P5 | Soi `lo5, lo6` (`2A202603269`): `P5-qc-review.md` + QC `lo4, lo5, lo6` (27 box hợp lệ) |
 
 ## Chia vòng
 

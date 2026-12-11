@@ -109,7 +109,12 @@ def rule_points(box, ctx):
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Median box base vs local ground_z (and REF_BASE) per class with n >= 12."""
+    """Median box base vs local ground_z (and REF_BASE) per class with n >= 12.
+
+    For upward shifts (med_gdiff > 0.35), also confirm excess headroom (top - p95 > 0.40 m)
+    so sidewalk/curb Cyclists whose outer 4 m ring samples lower street points are not
+    falsely flagged as floating.
+    """
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
         group = [b for b in lot if b["label"] == cls]
@@ -117,12 +122,20 @@ def batch_rule_base(lot, ctx):
             continue
         med_base = round(statistics.median(base(b) for b in group), 3)
         gdiffs = [base(b) - gz for b in group if (gz := ctx.ground_z(b)) is not None]
+        tops = [
+            (b["z"] + b["h"] / 2) - float(np.percentile(pts[:, 2], 95))
+            for b in group
+            if len(pts := ctx.points_in(b)) >= 10
+        ]
         evidence[f"median_base_{cls.lower()}"] = med_base
         evidence[f"n_{cls.lower()}"] = len(group)
         if len(gdiffs) >= 10:
             med_gdiff = round(statistics.median(gdiffs), 3)
             evidence[f"median_gdiff_{cls.lower()}"] = med_gdiff
-            if abs(med_gdiff) > 0.35:
+            med_top = round(statistics.median(tops), 3) if len(tops) >= 10 else None
+            if med_top is not None:
+                evidence[f"median_top_p95_{cls.lower()}"] = med_top
+            if med_gdiff < -0.35 or (med_gdiff > 0.35 and (med_top is None or med_top > 0.40)):
                 flag = True
                 evidence[f"ref_{cls.lower()}"] = ref
         elif abs(med_base - ref) > 0.35:

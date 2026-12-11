@@ -79,10 +79,12 @@
       "median_base_car": -1.23,
       "n_car": 128,
       "median_gdiff_car": 0.518,
+      "median_top_p95_car": 0.537,
       "ref_car": -1.74,
       "median_base_cyclist": -0.89,
       "n_cyclist": 59,
       "median_gdiff_cyclist": 0.555,
+      "median_top_p95_cyclist": 0.601,
       "ref_cyclist": -1.56
     },
     "rule": "batch_rule_base"

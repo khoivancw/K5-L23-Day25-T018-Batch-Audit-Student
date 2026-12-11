@@ -37,3 +37,8 @@ lo4,s02f27,p7,Car,2,P4,Y,E3,chinh,L-SIZE,Y,"pp_id=739; truoc sua 3.98x1.50x1.27 
 lo4,s03f52,p4,Car,2,P4,Y,E6,chinh,box,N,"pp_id=702; script co base_minus_ground=+0.80 m va 203 diem sau scale, nhung khi mo Cam08/Side/End day la box ma tren hang cay/bui co sau rao trang (khong phai loi L-Z ca lo)."
 lo3,s01f33,p9,Cyclist,3,P4,Y,OK,,L-YAW,Y,"pp_id=861; xac minh sau sua +180 deg tren lo3_fixed.json: mui ten huong khop chieu xe trong Cam01, lech yaw voi Car gan nhat giam 124.8 -> 55.2 deg."
 lo3,s03f14,p17,Cyclist,3,P4,Y,OK,,L-YAW,Y,"pp_id=101; xac minh sau sua +180 deg tren lo3_fixed.json: nguoi dap xe ao vang di sang trai trong Cam01 khop dung mat truoc/mui ten yaw, lech yaw voi Car gan nhat giam 177.1 -> 2.9 deg."
+lo5,s02f33,p9,Car,2,P5,Y,E6,chinh,box,N,"pp_id=810 (task 46/job 46 frame 2); P5 xác nhận trên CVAT là box ma giữa đường, 0 điểm LiDAR; không phải lỗi cả lô lo5."
+lo5,s01f18,p9,Car,2,P5,Y,E6,chinh,box,N,"pp_id=338 (task 46/job 46 frame 0); P5 xác nhận trên CVAT là box ma nằm trong hàng cây, 0 điểm LiDAR; lỗi lẻ của model."
+lo6,s02f34,p7,Car,2,P5,Y,E6,chinh,box,N,pp_id=253 (task 47/job 47 frame 2); P5 xác nhận trên CVAT là box ma trùm hàng cây (40 điểm cây).
+lo6,s01f43,p23,Cyclist,2,P5,Y,E2,chinh,L-Z,Y,"pp_id=99 (task 47/job 47 frame 0); P5 xác nhận trên CVAT box bay cao +0,55 m không chạm đất, bỏ sót bánh xe (354 điểm); sau --dz -0.45: gdiff=+0,099 m (528 điểm)."
+lo6,s03f57,p16,Car,2,P5,Y,E2,chinh,L-Z,Y,"pp_id=261 (task 47/job 47 frame 3); P5 xác nhận trên CVAT box bay cao +0,53 m bỏ sót bánh xe (551 điểm); sau --dz -0.45: gdiff=+0,077 m (701 điểm)."

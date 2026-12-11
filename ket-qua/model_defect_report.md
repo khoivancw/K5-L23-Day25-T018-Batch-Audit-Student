@@ -42,7 +42,11 @@ Bảng thống kê tỉ lệ box bị gắn ít nhất 1 cờ (`E2` / `E3` / `E6
 - `30–50 m` (`n=434`): `E2 = 130 (30,0%)`, `E3 = 9 (2,1%)`, `E6 = 7 (1,6%)`.
 
 Nhận xét xu hướng:
-- **Lỗi cố hữu của model PointPillars (xuyên suốt `lo1, lo3, lo4, lo5, lo6`):** (1) kích thước `Car` trung vị `~4,02 × 1,73 × 1,50 m` hơi ngắn/hẹp hơn nhãn chuẩn VF (`4,42 × 1,80 × 1,55 m`), khiến `30–47%` box `Car` rơi sát mép dưới Bảng 4.3; (2) không phát hiện được `Truck` và `Bus` ở 5 lô này (chỉ `lo2` từ nguồn khác mới có `Truck`/`Bus`); (3) box ma/ít điểm (`E6`) và điểm tin cậy thấp (`pp_score < 0,3`) tập trung mạnh ở vùng `15–50 m`.
+- **Lỗi cố hữu của model PointPillars (xuyên suốt `lo1, lo3, lo4, lo5, lo6`):**
+  1. **Box ma (`E6`) trên cây xanh, bụi cỏ và rào chắn ven đường (xem `TK-4.md`):** Khi đối chiếu ảnh camera trong QC (`ket-qua/qc.csv`), tỉ lệ `E6` nền cây/bụi cỏ/rào công trường xuất hiện đồng đều ở mọi lô PointPillars (`lo3: 6/11`, `lo4: 8/10`, `lo5: 5/8`, `lo6: 5/9`). Đáng chú ý, nhiều box ma trên tán cây chứa hàng trăm điểm LiDAR (`203–1.223` điểm) nên luật lọc `< 5` điểm không bắt được.
+  2. **Kích thước `Car` hơi nhỏ so với chuẩn VF:** Trung vị `Car` của PointPillars (~`4,02 × 1,73 × 1,50 m`) ngắn/hẹp hơn nhãn chuẩn VF (`4,42 × 1,80 × 1,55 m`), khiến `30–47%` box `Car` rơi sát mép dưới Bảng 4.3.
+  3. **Thiếu hẳn class `Truck` và `Bus`** trên cả 5 lô PointPillars (chỉ `lo2` từ nguồn khác có `Truck`/`Bus`, nhưng ngay cả ở `lo2` `P3` cũng phát hiện `4` xe `Car` bị gán nhầm sang `Truck` — `E4`).
+  4. **Nhiễu điểm tin cậy thấp (`pp_score < 0,3`):** Mỗi lô PointPillars đều có `20–25` box điểm thấp tập trung ở `15–50 m`.
 
 ## 3. Nguyên nhân gốc
 

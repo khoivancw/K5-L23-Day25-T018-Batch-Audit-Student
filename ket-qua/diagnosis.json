@@ -1,0 +1,83 @@
+{
+  "group": "T018",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car, Cyclist, Pedestrian",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.4
+      },
+      "evidence": "batch_rule_xy phát cờ L-XY: xy_norm_cyclist=0.321 m (offset +0.213, -0.240 m; n=65), cửa sổ mở rộng +0.184, -0.374 m; sau dịch dx=-0.40, dy=+0.40 trên 186 box (và dọn 30 box nhiễu), xy_norm_cyclist giảm còn 0.042 m, điểm LiDAR trong box Cyclist tăng 3536->6435, batch_report_sau_sua=L-NONE",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Không có chỉ số cấp lô nào vượt ngưỡng (Car 4.39x1.83x1.56 m, gdiff=+0.079 m, E6=0%); P3 mở kiểm tra trực tiếp 23 lượt sửa lỗi lẻ (xóa 14 box ma, thêm 1 Car, đổi 4 Truck->Car, chỉnh yaw 7 box); QC P4 đạt 9/11 OK (chỉ 2 E6 lẻ)",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 23,
+      "final_file": "lo2_fixed.json"
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "batch_rule_yaw phát cờ L-YAW: 7/17 (41.2%) Cyclist lệch >135 deg so với Car <8 m (70% cặp song song); sau xoay +180 deg cho 38 Cyclist, opp_rate giảm còn 3/17 (17.6%); P4 xác minh Cam01 trên 2 box s01f33:p9 và s03f14:p17 (177.1->2.9 deg) đều OK; 2/2 Cyclist QC đạt OK; 6 E6 là lỗi nền cây chung của model",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 2,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.1765,
+        "scale_w": 1.1765,
+        "scale_h": 1.1765,
+        "keep_base": true
+      },
+      "evidence": "batch_rule_size phát cờ L-SIZE trên Car (n=135): trung vị 3.540x1.486x1.274 m, 0/135 (0.0%) trong Bảng 4.3; P4 mở CVAT xác nhận 2 xe s02f06:p5 và s02f27:p7 bị co ~0.85x cắt nóc/sườn; sau phóng 1.1765x giữ đáy, trung vị về 4.165x1.749x1.499 m (64.4% trong Bảng 4.3), E3 giảm 48->1, batch_report_sau_sua=L-NONE",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 3,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Không chỉ số cấp lô nào vượt ngưỡng (Car 4.12x1.74x1.50 m, gdiff=+0.143 m; Cyclist gdiff=+0.026 m, opp_rate=0.13); P5 mở 2 box CVAT (s02f33:p9, s01f18:p9) xác nhận chỉ có lỗi lẻ E6 nền cây của model, không có lỗi hệ thống cả lô",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 2,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car, Cyclist, Pedestrian",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_rule_base phát cờ L-Z toàn lô: Car gdiff=+0.518 m (top-p95=+0.537 m), Cyclist gdiff=+0.555 m (top-p95=+0.601 m), E2=135/192; P5 mở CVAT xác nhận s01f43:p23 và s03f57:p16 cùng 4 xe QC đều bay cao +0.42..+0.62 m bỏ sót bánh xe; sau hạ dz=-0.45 cho 192 box, Car gdiff=+0.068 m, Cyclist +0.105 m, 4/4 xe QC đạt OK, batch_report_sau_sua=L-NONE",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 3,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
