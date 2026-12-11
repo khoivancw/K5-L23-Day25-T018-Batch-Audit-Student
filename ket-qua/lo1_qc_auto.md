@@ -22,4 +22,4 @@ Cờ E2 dùng độ lệch đáy so với mặt đất cục bộ vượt 0,30 m
 
 Báo cáo sau sửa đã hết cờ L-XY của lô. Cờ L-Z ở Cyclist còn lại với trung vị lệch đáy 0,452 m. Đề xuất Hold để kiểm độ cao trong góc Side. Hướng, lớp đúng trong cảnh và che khuất cần người xem đối chiếu.
 
-Các cờ trong bảng là kết quả sàng lọc tự động. Lượt xem hình chiếu CVAT cho P2 đã được ghi vào [qc.csv](qc.csv). Có 3 box OK, 4 box E2 và 4 box thiếu góc nhìn đủ rõ để chấm. Giữ đề xuất Hold trong khi đối chiếu các box còn treo.
+Các cờ trong bảng là kết quả sàng lọc tự động. Lượt xem hình chiếu CVAT cho P2 đã được ghi vào [qc.csv](qc.csv). Có 3 box OK, 5 box E2 và 3 box thiếu góc nhìn đủ rõ để chấm. Lô đã có 8 kết luận QC hợp lệ. Công cụ tổng hợp gợi ý Rework vì 5/8 box có E2. Các box đã chấm có độ lệch theo cả hai hướng, nên cần đối chiếu thêm trước khi nhóm khóa quyết định.
