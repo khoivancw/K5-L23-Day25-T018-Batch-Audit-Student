@@ -1,5 +1,7 @@
 # Nộp bài · Day 25
 
+> **Bản sửa bổ sung hiện tại:** sau khi P3 sửa lo1 và QC lại, người dùng yêu cầu cập nhật tag để nhóm nộp bản cuối. Mốc cũ lưu ở `lock-d25-original` và `submit-d25-original`; tag chuẩn chốt lại minh bạch, không giả lập thời điểm khóa ban đầu. Xem [READY_TO_SUBMIT.md](READY_TO_SUBMIT.md) để lấy URL và phạm vi kiểm tra. Quy trình lịch sử phía dưới được giữ để tra cứu.
+
 Bài nhóm dùng một fork public từ repo Student. Một thành viên fork, đặt tên, mời các bạn làm collaborator và gửi URL để cả nhóm clone. Dùng `K5-<Level>-DAY25-<TenNhom>-Batch-Audit`, thay Level bằng level/lớp Coach công bố. Ví dụ `K5-L3-DAY25-N03-Batch-Audit`.
 
 ## Ba hạn Git

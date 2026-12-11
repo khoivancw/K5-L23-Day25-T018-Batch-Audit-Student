@@ -18,4 +18,4 @@ Seed QC: `random.seed("T018")`; riêng mẫu lo1 mới dùng `random.Random("T01
 
 ## Cập nhật sau sửa bổ sung lo1
 
-Mẫu11 box lo1 cũ đã được thay vì hash không còn khớp. Giữ nguyên49 dòng của5 lô khác; tổng hiện tại60/60 hợp lệ. Hash lo1 hiện tại: `96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb`. Các tag lock/submit cũ được giữ nguyên làm lịch sử; main chứa kết quả sau sửa và QC lại. Lượt QC T6 không tính vào ngân sách40. Sổ T4 lịch sử ghi33 lượt; chưa có số lượt đầy đủ của đợt P3 sửa toàn job, không khẳng định tổng thực tế vẫn33/40.
+Mẫu11 box lo1 cũ đã được thay vì hash không còn khớp. Giữ nguyên49 dòng của5 lô khác; tổng hiện tại60/60 hợp lệ. Hash lo1 hiện tại: `96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb`. Mốc cũ lưu ở `lock-d25-original`/`submit-d25-original`; tag chuẩn chốt lại bản đã sửa và QC theo yêu cầu người dùng. Lượt QC T6 không tính vào ngân sách40. Sổ T4 lịch sử ghi33 lượt; chưa có số lượt đầy đủ của đợt P3 sửa toàn job, không khẳng định tổng thực tế vẫn33/40.

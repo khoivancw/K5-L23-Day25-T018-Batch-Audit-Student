@@ -1,6 +1,6 @@
 # P3 sửa bổ sung lo1 sau kiểm chéo
 
-Đây là bản sửa bổ sung ban đầu trên nhánh `p3/lo1-post-submit-corrections`, sau đó được đưa vào `main` theo yêu cầu người dùng. Bản này không phải snapshot tại `submit-d25`; giữ nguyên các tag `lock-d25`, `submit-d25` để tra cứu lịch sử.
+Đây là bản sửa bổ sung ban đầu trên nhánh `p3/lo1-post-submit-corrections`, sau đó được đưa vào `main` theo yêu cầu người dùng. Sau QC lại, người dùng yêu cầu cập nhật bản nộp: tag chuẩn lock/submit chốt bản mới; snapshot cũ giữ ở `lock-d25-original` và `submit-d25-original`.
 
 ## Nguồn và công việc thực tế
 
@@ -32,4 +32,4 @@ Trong 14 box cũ chỉnh, có 2 đổi class và 13 thay đổi yaw (11 thay đ�
 
 Đã thay11 mẫu lo1 bản190 box bằng11 mẫu mới của bản75 box; giữ nguyên49 dòng5 lô khác. Mẫu rút từ population lo1 trong50m bằng `random.Random("T018").sample(pool_lo1,11)` và sắp theo frame/vị trí JSON. P3 trực tiếp kiểm từng mẫu trên job79 và trả lời OK cho cả11; không suy kết quả từ phản hồi gộp hoặc chỉ số tự động. QC hiện60/60 hợp lệ, mỗi lô tối thiểu8.
 
-Hash lo1: `96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb`. Kết luận Release cho lo1 dựa11/11 OK và hết cờ cả lô, không khẳng định mọi nhãn đều đúng. Đã cập nhật diagnosis, decision, báo cáo nhóm và PDF5 slide cho bản hiện tại. Các tag lock/submit cũ giữ nguyên làm lịch sử. Lượt QC mới không tính ngân sách40; chưa tái dựng số lượt mở trong đợt sửa toàn job.
+Hash lo1: `96a81ac3b6ce95b13c62fae6d2be9b1f969e0e71afab36a111300d68c57981bb`. Kết luận Release cho lo1 dựa11/11 OK và hết cờ cả lô, không khẳng định mọi nhãn đều đúng. Đã cập nhật diagnosis, decision, báo cáo nhóm và PDF5 slide cho bản hiện tại. Mốc lock/submit cũ lưu ở tag hậu tố `-original`; tag chuẩn chốt bản mới theo yêu cầu người dùng. Lượt QC mới không tính ngân sách40; chưa tái dựng số lượt mở trong đợt sửa toàn job.

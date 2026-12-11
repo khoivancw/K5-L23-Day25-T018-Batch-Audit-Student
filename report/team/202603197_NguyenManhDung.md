@@ -1,5 +1,7 @@
 # Báo cáo cá nhân Day 25 — Nguyễn Mạnh Dũng
 
+> Trạng thái chốt cuối: lo1 đã sửa còn75 box và QC lại11/11 OK; toàn nhóm60/60 mẫu hợp lệ. Theo yêu cầu người dùng, cập nhật tag chuẩn cho bản mới và giữ mốc trước sửa ở `lock-d25-original`/`submit-d25-original`. Những đoạn tiến độ chưa đủ đầu vào/QC bên dưới là lịch sử, được thay bởi phần chốt cuối.
+
 - MSSV: 2A202603197; vai P3; nhóm T018; lớp BuildPhaseA.
 - Thực tế: đọc/tái kiểm số liệu lo4, chuẩn bị mẫu lo3, trực tiếp kiểm và sửa lo2 trên CVAT local. P3 xác nhận đã kiểm chất lượng ngay trong lúc gán/sửa; các nhận xét gửi là bằng chứng trực quan của người làm.
 - Bản giao: `ket-qua/lo2_fixed.json`, `audit_log.csv`, `fix_log.csv`, `batch_report_sau_sua.json`.
