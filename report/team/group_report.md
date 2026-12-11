@@ -46,3 +46,7 @@ Seed rút mẫu QC: `random.seed("T018")` · Tổng mẫu hợp lệ: **`60/60` 
 ## 5. Kết quả mới nhất sau P3 sửa lo1
 
 Lo1 hiện75 box, đủ6 frame; xóa126, thêm11 và chỉnh14 box từ bản190 box của P2. Người làm xác nhận lý do xóa/thêm; thống kê lấy từ ID ổn định trong API. 11 mẫu lo1 mới được P3 kiểm từng box và trả lời OK; tổng QC60/60 hợp lệ đúng phiên bản, phân bố11/11/11/10/8/9. Cỡ mẫu Cyclist8 và Pedestrian5 trong lo1 thấp hơn ngưỡng12 của một số luật, nên không dùng việc hết cờ cả lô thay cho QC. Snapshot và QC cũ lưu ở `submit-d25-original`; tag chuẩn chốt bản mới theo yêu cầu người dùng. Xem [báo cáo bổ sung P3](../../ket-qua/P3-lo1-supplement.md).
+
+## 6. Xác nhận bản nộp đã chốt lại
+
+Mốc khóa bổ sung `lock-d25` là commit `ef361d263e39b4da138e6b946c068291e77b4213`, gồm nhãn75 box lo1 và QC60/60 đúng phiên bản. Sau mốc này chỉ thêm xác nhận báo cáo, không đổi dữ liệu đã khóa. Tag `submit-d25` chốt commit báo cáo cuối; các tag hậu tố `-original` giữ nguyên snapshot cũ để đối chiếu. Bộ kiểm tra tự động57/57 tests đạt. URL nộp và giới hạn bằng chứng ghi tại [READY_TO_SUBMIT.md](../../READY_TO_SUBMIT.md).
