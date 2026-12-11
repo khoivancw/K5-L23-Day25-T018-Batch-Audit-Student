@@ -72,3 +72,9 @@ Chưa có frame và CSV Day24 v1 được chỉ định. Đã tìm thấy pre-la
 ## Bàn giao
 
 Push phần P3 để tích hợp; không đặt tag lock/submit hoặc tuyên bố đã nộp LMS. P1 cần xử lý ngân sách, đầu vào T1, tổng hợp QC và quyết định cuối. AI hỗ trợ đọc số liệu nhãn, tái tính và đọc lại API; kiểm bằng mắt dựa phản hồi của người làm, không nhận ảnh/LiDAR VF.
+
+## Bổ sung sau khi nhóm đã nộp — P3 sửa lo1
+
+P3 đã sửa trực tiếp toàn job79/task66 của lo1 và xác nhận các box xóa là vật không thuộc class cần gán, các box thêm là vật thật bị thiếu. So bản190 box của P2 với bản lưu75 box: xóa126, thêm11, chỉnh14 box cũ (2 đổi class, 13 đổi yaw, gồm11 đổi >90 độ). Đã xuất nhãn, chuẩn hóa ID cho11 box mới được sao chép và cập nhật fix_log từ số liệu API.
+
+Bản sửa nằm trên nhánh `p3/lo1-post-submit-corrections` vì nhóm đã tạo lock/submit tag trong lúc thực hiện; không thay tag/main đã nộp. Chi tiết trong `ket-qua/P3-lo1-supplement.md`. QC11 dòng lo1 cũ không khớp hash mới; chưa tự gán kết quả QC cho bản75 box. Các kết luận phiên bản trước trong báo cáo này là lịch sử, không phải phán quyết mới cho lo1.
